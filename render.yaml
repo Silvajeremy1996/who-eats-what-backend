@@ -19,9 +19,5 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "24"
-      - key: WALMART_CONSUMER_ID
-        sync: false
       - key: WALMART_KEY_VERSION
         value: "1"
-      - key: WALMART_PRIVATE_KEY_PEM
-        sync: false
