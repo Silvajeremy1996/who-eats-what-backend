@@ -1,0 +1,27 @@
+# Render Blueprint — Who Eats What backend
+# Location: this file must sit at the ROOT of the GitHub repo Render deploys.
+# Recommended repo layout: a repo whose root IS this backend folder, with
+# this file at its root. If the whole who-eats-what project is pushed as one
+# repo instead, move this file to the project root and add `rootDir: backend`
+# under the service below.
+#
+# Env var VALUES are never stored here. `sync: false` means Render prompts
+# for the value in the dashboard at deploy time. PORT is set by Render
+# automatically — do not add it here.
+services:
+  - type: web
+    name: who-eats-what-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: WALMART_CONSUMER_ID
+        sync: false
+      - key: WALMART_KEY_VERSION
+        value: "1"
+      - key: WALMART_PRIVATE_KEY_PEM
+        sync: false

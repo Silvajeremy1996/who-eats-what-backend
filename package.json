@@ -1,0 +1,1 @@
+{"description":"Who Eats What backend — Walmart Affiliate proxy + pairing/push stubs. Local build, not deployed.","engines":{"node":">=22.18"},"name":"who-eats-what-backend","private":true,"scripts":{"start":"node server.ts"},"type":"module","version":"0.1.0"}
