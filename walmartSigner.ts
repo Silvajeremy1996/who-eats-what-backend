@@ -41,12 +41,17 @@ export function credentialsFromEnv(
   env: Record<string, string | undefined> = process.env,
 ): WalmartCredentials {
   const consumerId = env.WALMART_CONSUMER_ID;
-  const privateKeyPem = env.WALMART_PRIVATE_KEY_PEM;
-  if (!consumerId || !privateKeyPem) {
+  const rawPem = env.WALMART_PRIVATE_KEY_PEM;
+  if (!consumerId || !rawPem) {
     throw new Error(
       'Missing WALMART_CONSUMER_ID / WALMART_PRIVATE_KEY_PEM in the server environment.',
     );
   }
+  // Some hosts store the PEM with literal "\n" escapes instead of real
+  // newlines — normalize so either form works.
+  const privateKeyPem = rawPem.includes('\\n')
+    ? rawPem.replace(/\\n/g, '\n')
+    : rawPem;
   return { consumerId, privateKeyPem, keyVersion: env.WALMART_KEY_VERSION ?? '1' };
 }
 
